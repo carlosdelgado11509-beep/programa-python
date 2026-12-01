@@ -1,0 +1,34 @@
+#nombre del estudiante:jean carlos Delgado Sotelo
+#grupo:213022_759
+#problema:problema 3
+#programa: ingenieria en sistemas 
+
+#matriz de inventario
+#[codigo,nombre,stock_actual,stock_minimo]
+inventario=[
+    [1,"arroz",12,20],
+    [2,"frijol",15,25],
+    [3,"lentejas",16,10],
+    [4,"arvejas",14,17],
+    [5,"maiz",18,15]
+]
+#calcular pedido
+def calcular_pedido(stock_actual,stock_minimo):
+    if stock_actual < stock_minimo:
+        return stock_minimo - stock_actual
+    else:
+        return 0
+    
+#resultados
+print("---------------------")
+print("Reporte de Inventario:")
+print("---------------------")
+
+for articulo in inventario:
+    nombre=articulo[1]
+    stock_actual=articulo[2]
+    stock_minimo=articulo[3]
+    cantidad=calcular_pedido(stock_actual,stock_minimo)
+    print(nombre,":",cantidad)
+
+print("---------------------")
